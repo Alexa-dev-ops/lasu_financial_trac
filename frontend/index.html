@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LASU Finance Tracker</title>
+    <link rel="stylesheet" href="styles/style.css">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</head>
+
+<body>
+    <!-- Dark Mode Toggle -->
+    <div class="mode">
+        <label class="toggle">
+            <input type="checkbox" class="toggle-checkbox" id="darkModeToggle">
+            <div class="toggle-track">
+                <img src="https://api.iconify.design/ph:sun-bold.svg" alt="light">
+                <img src="https://api.iconify.design/ph:moon-bold.svg" alt="dark">
+            </div>
+            <div class="toggle-thumb"></div>
+        </label>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <ion-icon name="wallet-outline"></ion-icon> LASU Finance Tracker
+        </div>
+        <div class="nav-menu">
+            <button class="nav-btn active" data-page="dashboard">
+                <ion-icon name="home-outline"></ion-icon> Dashboard
+            </button>
+            <button class="nav-btn" data-page="transactions">
+                <ion-icon name="receipt-outline"></ion-icon> Transactions
+            </button>
+            <button class="nav-btn" data-page="analytics">
+                <ion-icon name="stats-chart-outline"></ion-icon> Analytics
+            </button>
+            <button class="nav-btn" data-page="add-transaction">
+                <ion-icon name="add-circle-outline"></ion-icon> Add Transaction
+            </button>
+        </div>
+        <div class="nav-user">
+            <span id="username-display">
+                <ion-icon name="person-circle-outline"></ion-icon> Loading...
+            </span>
+            <button id="logout-btn" class="btn-logout">
+                <ion-icon name="log-out-outline"></ion-icon> Logout
+            </button>
+        </div>
+    </nav>
+
+    <!-- Dashboard Page -->
+    <div id="dashboard-page" class="page active">
+        <div class="dashboard-container">
+            <div class="welcome-section">
+                <h1>Welcome, <span id="user-fullname">Student</span>!</h1>
+                <p>Track your finances like a pro LASUite</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card income">
+                    <div class="stat-icon">
+                        <ion-icon name="trending-up-outline"></ion-icon>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Monthly Income</h3>
+                        <div class="stat-amount" id="monthly-income">₦0.00</div>
+                    </div>
+                </div>
+
+                <div class="stat-card expense">
+                    <div class="stat-icon">
+                        <ion-icon name="trending-down-outline"></ion-icon>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Monthly Expenses</h3>
+                        <div class="stat-amount" id="monthly-expenses">₦0.00</div>
+                    </div>
+                </div>
+
+                <div class="stat-card balance">
+                    <div class="stat-icon">
+                        <ion-icon name="cash-outline"></ion-icon>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Balance</h3>
+                        <div class="stat-amount" id="monthly-balance">₦0.00</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="recent-section">
+                <h2>Recent Transactions</h2>
+                <div id="recent-transactions" class="transactions-list">
+                    <div class="loading">
+                        <ion-icon name="hourglass-outline"></ion-icon>
+                        <p>Loading transactions...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Transactions Page -->
+    <div id="transactions-page" class="page">
+        <div class="transactions-container">
+            <div class="transactions-header">
+                <h2><ion-icon name="receipt-outline"></ion-icon> All Transactions</h2>
+                <div class="filters">
+                    <select id="type-filter">
+                        <option value="">All Types</option>
+                        <option value="income">Income</option>
+                        <option value="expense">Expense</option>
+                    </select>
+                    <select id="category-filter">
+                        <option value="">All Categories</option>
+                        <!-- Categories will be populated by JS -->
+                    </select>
+                    <input type="month" id="month-filter" value="">
+                </div>
+            </div>
+            <div id="transactions-list" class="transactions-list">
+                <div class="loading">
+                    <ion-icon name="hourglass-outline"></ion-icon>
+                    <p>Loading transactions...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Analytics Page -->
+    <div id="analytics-page" class="page">
+        <div class="analytics-container">
+            <div class="analytics-header">
+                <h2><ion-icon name="stats-chart-outline"></ion-icon> Financial Analytics</h2>
+                <input type="month" id="analytics-month" value="">
+            </div>
+            <div id="analytics-content" class="analytics-grid">
+                <div class="loading">
+                    <ion-icon name="hourglass-outline"></ion-icon>
+                    <p>Loading analytics...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Transaction Page -->
+    <div id="add-transaction-page" class="page">
+        <div class="add-transaction-container">
+            <div class="transaction-card">
+                <h2><ion-icon name="add-circle-outline"></ion-icon> Add New Transaction</h2>
+
+                <form id="transaction-form" class="transaction-form">
+                    <div class="form-group">
+                        <label for="transaction-type">Type</label>
+                        <select id="transaction-type" required>
+                            <option value="">Select Type</option>
+                            <option value="income">Income</option>
+                            <option value="expense">Expense</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="transaction-amount">Amount (₦)</label>
+                        <input type="number" id="transaction-amount" step="0.01" min="0.01" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="transaction-category">Category</label>
+                        <select id="transaction-category" required>
+                            <option value="">Select Category</option>
+                            <!-- Categories will be populated by JS -->
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="transaction-date">Date</label>
+                        <input type="date" id="transaction-date" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="transaction-description">Description (Optional)</label>
+                        <textarea id="transaction-description"
+                            placeholder="Add a note about this transaction..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-primary">
+                        <ion-icon name="checkmark-outline"></ion-icon> Add Transaction
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script/dashboard.js"></script>
+</body>
+
+</html>
